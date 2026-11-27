@@ -37,12 +37,18 @@ The overview holds the requirements, their source, the full route through the wo
 | `design/data.md` | Entities, persisted fields, relationships, constraints, storage, lifecycle, consistency, and necessary migration or recovery |
 | `design/ui.md` | Pages, navigation, interactions, loading, empty and error states, feedback, and relevant accessibility or adaptation |
 | `design/decisions.md` | Important choices, rationale, alternatives, consequences, assumptions, validation actions, and unresolved decisions |
-| `tasks/<work-package>.md` | Deliverable behavior, requirement identifiers, dependencies, required design reading and its purpose, implementation scope, and local acceptance |
-| `acceptance.md` | Requirement and work-package coverage, end-to-end integration, regressions, and necessary migration or rollout validation |
+| `tasks/<work-package>.md` | Deliverable behavior, requirement identifiers, dependencies, required design reading and its purpose, implementation scope, owned documentation updates, and local acceptance |
+| `acceptance.md` | Requirement and work-package coverage, end-to-end integration, required documentation checks, regressions, and necessary migration or rollout validation |
 
 Generate the design topics that the work needs. There is no catch-all `design.md`, and no empty file just to satisfy a template. The design index explains which optional topics do not apply. A design topic may split further by module when that helps separate readers find their work.
 
 Each detailed definition has one owner. Other files link to it; a work package links directly to the design needed to implement it. Work-package checks do not replace final integration acceptance.
+
+## Documentation handoff
+
+Required documentation updates belong in the work packages and overall acceptance. Each update names the affected document or section, the change, its owner, and how to verify it against the implementation. Shared documents have one owner and wait for the relevant implementation work. If you cannot access existing docs during planning, assign the impact check to a work package. Planning records the work without editing project docs.
+
+If your project tracks execution in the plan, the plan also identifies where to record task status, acceptance results, and approved deviations. That record stays separate from project docs and preserves the original requirements.
 
 ## Test planning
 

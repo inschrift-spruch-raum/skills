@@ -35,6 +35,8 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
+Keep a pointer to the source plan and work-package identifier when available. Carry documentation deliverables from the source into the owning tickets, including document or section, expected change, and acceptance against the implemented behavior. When a source omits documentation work, check the existing docs directly affected by the proposed behavior or contract. Add any updates you find to the owning ticket with acceptance criteria. Record a brief reason when none are affected. For a shared document, assign one owning ticket. Make that ticket blocked by any other tickets whose implementation the update depends on, and link to the owner from the related tickets rather than duplicating the work. When the project uses its plan to track execution, carry forward the location for recording progress separately from the project documentation work.
+
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
@@ -45,7 +47,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
-- **What it delivers**: the end-to-end behaviour this ticket makes work
+- **What it delivers**: the end-to-end behaviour this ticket makes work, including required documentation and its owner
 
 Ask the user:
 
@@ -76,10 +78,15 @@ Do NOT close or modify any parent issue.
 
 **Test scope:** development stage, required verification, and any retained test work within the shared project budget; reference existing coverage instead of duplicating it.
 
+**Source:** source plan and work-package reference, when available. If the plan tracks execution, include the progress record location.
+
+**Documentation:** target document or section, expected change, and how to verify it against the implementation; note why no update is needed when applicable. This ticket owns the listed updates.
+
 **Status:** ready-for-agent
 
 - [ ] Acceptance criterion 1
 - [ ] Acceptance criterion 2
+- [ ] Required documentation updates match the implemented behavior (omit when no update is needed).
 
 </local-ticket-template>
 
@@ -87,7 +94,11 @@ Do NOT close or modify any parent issue.
 
 ## Parent
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+A reference to the parent issue, if any. Omit this section if there is no parent issue.
+
+## Source
+
+The source plan and work-package identifier, when available. If the plan tracks execution, include the progress record location. Omit this section when no source plan is available.
 
 ## What to build
 
@@ -97,10 +108,15 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 Development stage, required verification, and any retained test work within the shared project budget. Reference existing coverage instead of duplicating it.
 
+## Documentation
+
+Target document or section, expected change, and how to verify it against the implementation; note why no update is needed when applicable. This ticket owns the listed updates.
+
 ## Acceptance criteria
 
 - [ ] Criterion 1
 - [ ] Criterion 2
+- [ ] Required documentation updates match the implemented behavior (omit when no update is needed).
 
 ## Blocked by
 
@@ -108,4 +124,4 @@ Development stage, required verification, and any retained test work within the 
 
 </issue-template>
 
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+In either form, link to affected documentation when it is known. Otherwise avoid unnecessary implementation file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

@@ -34,6 +34,10 @@ Two things happen before anything is published. `to-tickets` looks for prefactor
 
 Tickets carry the documented development stage, required verification, and any retained test work. The shared [TDD policy](https://aihero.dev/skills-tdd#test-scope-and-budget) uses one project-wide test-code budget: 15% is the ideal upper bound and 30% is the hard limit, not an allowance per ticket. Without a documented stage, code is unstable and retains only representative happy-path tests. Reuse an existing test that already verifies the slice; a complete vertical slice does not require adding a test at every layer. All required behavior still belongs in the acceptance criteria.
 
+## Documentation in tickets
+
+Tickets carry forward the source plan and work-package reference when available. The owning ticket names the affected document or section, what must change, and how to verify it against the implementation. Shared documents get one owning ticket blocked by the relevant implementation tickets. If the source plan says nothing about docs, the agent still checks existing docs directly affected by the work. Any update it finds goes into its owning ticket with an acceptance criterion. If nothing needs changing, it records why.
+
 ## Blocking edges
 
 The edges are the point of the artifact. They work in two ways, depending on the tracker:
@@ -88,7 +92,7 @@ The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is
 - Every ticket has an answer to "what can I demo when this is done?", and the answer is behaviour, not a layer.
 - The list comes back to you numbered, with a "Blocked by" line on each, before anything is published.
 - The ticket at the top has no blockers and can be started immediately.
-- Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
+- Tickets link to affected documentation and source plans when available. They avoid unnecessary implementation paths and line numbers, except where a prototype snippet captures a decision.
 - Each ticket reads like something a fresh session could finish without you in the room.
 - Prefactoring, where it found any, is at the front of the order rather than mixed into feature tickets.
 
