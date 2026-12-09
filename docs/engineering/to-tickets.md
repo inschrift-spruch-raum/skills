@@ -36,7 +36,7 @@ Tickets carry the documented development stage, required verification, and any r
 
 ## Documentation in tickets
 
-Tickets carry forward the source plan and work-package reference when available. The owning ticket names the affected document or section, what must change, and how to verify it against the implementation. Shared documents get one owning ticket blocked by the relevant implementation tickets. If the source plan says nothing about docs, the agent still checks existing docs directly affected by the work. Any update it finds goes into its owning ticket with an acceptance criterion. If nothing needs changing, it records why.
+Tickets carry forward the source plan and work-package reference when available. Tracker issues with a parent also include its title and reference; those without one omit the Parent section. The owning ticket names the affected document or section, what must change, and how to verify it against the implementation. Shared documents get one owning ticket blocked by the relevant implementation tickets. If the source plan says nothing about docs, the agent still checks existing docs directly affected by the work. Any update it finds goes into its owning ticket with an acceptance criterion. If nothing needs changing, it records why.
 
 ## Blocking edges
 

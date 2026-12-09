@@ -92,9 +92,9 @@ Do NOT close or modify any parent issue.
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue, if any. Omit this section if there is no parent issue.
+The parent issue's title followed by its reference on the tracker.
 
 ## Source
 

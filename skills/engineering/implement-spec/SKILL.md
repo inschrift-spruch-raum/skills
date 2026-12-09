@@ -12,7 +12,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Start every subagent with a fresh context window.
+Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -46,6 +46,6 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    If the project uses the plan to track execution, record the actual task status, available acceptance results, and approved deviations after verification or when reporting a blocker. Keep this record separate from project docs. Preserve original requirements and decisions; do not archive or delete the plan by default.
 
-   When all required updates are verified and the rest of the spec is complete, add the applicable PR closing references and mark the draft PR ready, or resolve the tickets according to the tracker workflow. Report the integration branch, documentation updates or no-impact rationale, and any remaining blockers.
+   When all required updates are verified and the rest of the spec is complete, finish through the tracker. If there is a draft PR, rewrite its body to describe the final changes and verification, including required documentation. Add applicable closing references, post the code review reports as PR comments, and mark the draft ready. If there is no PR, resolve the tickets according to the tracker workflow. Report the integration branch, documentation updates or no-impact rationale, and any remaining blockers.
 
 9. Clean up all **implementer subagent** worktrees.
