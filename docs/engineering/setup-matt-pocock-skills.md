@@ -4,7 +4,7 @@
 
 Those files are the only thing that varies between repos. The skills themselves are identical everywhere. They read `docs/agents/issue-tracker.md` at run time and do what it says. That is why the set is not tied to GitHub, and why you never edit a skill file to point it at another tracker. Invoking it with "link the skills to a custom issue tracker" works with anything you can connect to programmatically, with no changes to the skills.
 
-It is a prompt-driven skill, not a deterministic script. It reads your `git remote`, `CLAUDE.md` and `GLOSSARY.md`, proposes what it found, and waits for you to confirm before it writes anything.
+It is a prompt-driven skill, not a deterministic script. It reads your `git remote`, existing `AGENTS.md` or `CLAUDE.md`, and domain glossary files, proposes what it found, and waits for you to confirm before it writes anything. When it encounters a legacy `CONTEXT.md`, it checks whether it is a glossary before offering to rename it, and edits symlink targets rather than replacing the links.
 
 ## When to reach for it
 

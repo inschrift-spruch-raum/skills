@@ -34,6 +34,14 @@ npx skills@latest add mattpocock/skills -a <agent>  # omit -a to choose your age
 
 When the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
 
+To install one skill from this fork at an exact commit, pin the installer version and use the full commit SHA:
+
+```bash
+npx skills@1.10.1 add https://github.com/inschrift-spruch-raum/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
+```
+
+`skills-lock.json` records the commit it came from.
+
 <details>
 <summary><strong>Gemini CLI</strong></summary>
 
